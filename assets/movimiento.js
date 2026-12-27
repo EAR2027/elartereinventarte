@@ -51,7 +51,7 @@ var antes=scrollY;
 function cabecera(){var y=scrollY;raiz.classList.toggle('solida',y>60);if(Math.abs(y-antes)>4){raiz.classList.toggle('oculta',y>antes&&y>140);antes=y}}
 addEventListener('scroll',cabecera,{passive:true});cabecera();
 
-if(!mov||!window.gsap||!window.ScrollTrigger||!window.SplitText){raiz.classList.remove('mov','con-telon');return}
+if(!mov||!window.gsap||!window.ScrollTrigger||!window.SplitText){raiz.classList.remove('mov');return}
 gsap.registerPlugin(ScrollTrigger,SplitText);
 ScrollTrigger.config({ignoreMobileResize:true});
 var lenis;
@@ -65,18 +65,12 @@ addEventListener('menu-cerrado',function(){if(lenis)lenis.start();document.body.
 var mm=gsap.matchMedia(), suave='expo.out';
 function listo(){
   /* apertura */
-  var letras=$$('.apertura h1 span'), telon=$('.telon'), con=raiz.classList.contains('con-telon');
+  var letras=$$('.apertura h1 span');
   if(letras.length){
     var tl=gsap.timeline();
-    if(con){
-      tl.fromTo('.telon path',{opacity:0,y:14},{opacity:1,y:0,duration:.9,ease:'power2.out',stagger:.035},.1)
-        .to('.telon svg',{opacity:0,duration:.5,ease:'power1.in'},2)
-        .to(telon,{clipPath:'inset(0 0 100% 0)',duration:1.15,ease:'expo.inOut'},2.1)
-        .fromTo('.lente img,.lente video',{scale:1.16},{scale:1,duration:2.4,ease:'expo.out',clearProps:'transform'},2.3)
-        .add(function(){raiz.classList.remove('con-telon')},3.3);
-    }
-    letras.forEach(function(s,i){var p=SplitText.create(s,{type:'lines',linesClass:'linea',mask:'lines',aria:'none'});tl.from(p.lines,{yPercent:112,duration:1.5,ease:suave,stagger:.12,onComplete:function(){p.revert()}},(con?2.75:.15)+i*.16)});
-    tl.from('.apertura .base',{opacity:0,y:24,duration:1.3,ease:'power3.out',clearProps:'all'},con?3.25:.7);
+    tl.fromTo('.lente img,.lente video',{scale:1.08},{scale:1,duration:2.4,ease:'expo.out',clearProps:'transform'},0);
+    letras.forEach(function(s,i){var p=SplitText.create(s,{type:'lines',linesClass:'linea',mask:'lines',aria:'none'});tl.from(p.lines,{yPercent:112,duration:1.5,ease:suave,stagger:.12,onComplete:function(){p.revert()}},.15+i*.16)});
+    tl.from('.apertura .base',{opacity:0,y:24,duration:1.3,ease:'power3.out',clearProps:'all'},.7);
   }
   /* títulos y frases, línea a línea */
   $$('[data-lineas]').forEach(function(el){

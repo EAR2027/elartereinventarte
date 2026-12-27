@@ -40,7 +40,7 @@ cargaPixel();
 /* ---- cookies ---- */
 var caja=$('#cookies');
 function responde(v){var antes=lee();guarda(v);caja.hidden=true;if(v==='si')cargaPixel();else if(antes==='si'&&cargado)location.reload()}
-if(lee()===null)setTimeout(function(){if(lee()===null)caja.hidden=false},raiz.classList.contains('con-telon')?3600:900);
+if(lee()===null)setTimeout(function(){if(lee()===null)caja.hidden=false},900);
 $('#cookies-si').addEventListener('click',function(){responde('si')});
 $('#cookies-no').addEventListener('click',function(){responde('no')});
 $$('[data-cookies]').forEach(function(b){b.addEventListener('click',function(){caja.hidden=false;$('#cookies-no').focus()})});
