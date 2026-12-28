@@ -99,7 +99,6 @@ function listo(){
   $$('[data-hondo] img').forEach(function(i){gsap.fromTo(i,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:i.closest('.marco'),start:'top bottom',end:'bottom top',scrub:true}})});
   /* el fondo cambia de color al llegar */
   $$('.llamada,.revista:not(.primera)').forEach(function(s){gsap.from(s,{backgroundColor:'#FAF8F4',ease:'none',scrollTrigger:{trigger:s,start:'top 85%',end:'top 35%',scrub:true}})});
-  if($('.pie .logo'))gsap.from('.pie .logo path',{yPercent:60,opacity:0,duration:1,ease:'power3.out',stagger:.02,scrollTrigger:{trigger:'.pie',start:'top 75%',toggleActions:'play none none none'}});
 
   mm.add({ancho:'(min-width:62.01rem)',movil:'(max-width:62rem)'},function(c){
     var A=c.conditions.ancho;
