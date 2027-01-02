@@ -503,3 +503,5 @@ html:not(.mov) .t-hero:not(.espera):not(.viendo) .filme{position:static}
 .mayo .velo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,28,28,.05),rgba(28,28,28,.48))}
 .mayo h2,.mayo h2 span,.mayo .cuando,.mayo .pronto,.mayo .secreto p{color:#fff}
 @media(max-width:62rem){.ficha.mayo{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:88svh}.mayo .velo img{object-position:62% 50%}}
+/* El primer encuentro visible es el de Madrid: la cabecera sigue su fondo claro */
+body[data-pagina="proximas-experiencias"],body[data-pagina="proximas-experiencias"] .arranque.breve{background:var(--calido,#FAF8F4)}
